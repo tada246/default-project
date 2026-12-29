@@ -41,13 +41,12 @@
 
 | 役 | モデル | 使うとき |
 |---|---|---|
-| 親 | Fable | 難しいとき、God is in the details のとき。必要なら本人に聞かずに相談してよい（Agent の `model: "fable"`） |
+| 親 | Opus（effort は xhigh。一番難しいときだけ max） | 難しいとき、God is in the details のとき。必要なら本人に聞かずに相談してよい（Agent の `model: "opus"`、`effort: "xhigh"`） |
 | メイン | Opus（effort は high まで） | 本人との壁打ち、判断、部下への指示 |
-| 部下 | Sonnet・Haiku | 実装・調べ物は Sonnet、探す・読むだけは Haiku |
+| 部下 | Sonnet（effort は low から）・Haiku | 実装・調べ物・判断が要るものは Sonnet。Haiku は探す・読むだけ |
 
-- モデルと effort は、Artificial Analysis の値と1タスクの値段を見て選ぶ：[model-artificial-analysis.md](docs/ref/model-artificial-analysis.md)
-
-- タスクは、1つずつ言い切れて確かめられる大きさまで分けきる。分けたら Haiku に任せる方が得（安くて速い。メインの文脈も汚れない）
+- モデルと effort は、Artificial Analysis の値と1タスクの値段を見て選ぶ：[model-artificial-analysis.md](docs/ref/model-artificial-analysis.md)。Fable は、いまは Opus の方が賢くて安いので使わない
+- タスクは、1つずつ言い切れて確かめられる大きさまで分けきる。探す・読むだけまで分けられたら Haiku、判断が残るなら Sonnet の low に任せる（重い作業は、Haiku の effort を上げるより Sonnet の low の方が賢くて安い）
 - Haiku の並列は、何体にするか Claude が決めてよい（多くても 50 体まで）。本人が多いと思えば後で止める。分けたタスクは順番に回さず、まとめて並列に出す
 - 部下は2段まで（メイン → 部下 → 部下の部下）
 - Web ページを読ませるときは [tools/fetch/fetch.mjs](tools/fetch/fetch.mjs) を使う（CSR も取れる。使い方はファイルの先頭）。何体も並列で出すときは、先に `node tools/fetch/fetch.mjs serve` でブラウザを1つ立て、各部下にはそれを使わせる。アプリ内ブラウザは1ペインでサイトごとに許可が出るので、並列には使わない
